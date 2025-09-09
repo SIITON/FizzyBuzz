@@ -1,10 +1,7 @@
-﻿using Core.Interfaces;
+﻿using Core.Rules.Base;
 
 namespace Core.Rules;
 
-public class FizzWhenDivisibleByThree : IFizzBuzzRule
+public class FizzWhenDivisibleByThree() : DivisibleRule("Fizz", 3)
 {
-    public bool IsMatch(int n) => n % 3 == 0;
-
-    public string Token => "Fizz";
 }

@@ -1,10 +1,7 @@
-﻿using Core.Interfaces;
+﻿using Core.Rules.Base;
 
 namespace Core.Rules;
 
-public class BuzzWhenDivisibleByFive : IFizzBuzzRule
+public class BuzzWhenDivisibleByFive() : DivisibleRule("Buzz", 5)
 {
-    public bool IsMatch(int n) => n % 5 == 0;
-
-    public string Token => "Buzz";
 }
