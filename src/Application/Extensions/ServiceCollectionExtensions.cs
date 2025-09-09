@@ -19,7 +19,7 @@ public static class ServiceCollectionExtensions
         // Rule concatenation follow registration order.
         // E.g. Fizz rule before Buzz role to get FizzBuzz instead of BuzzFizz.
         return services
-            .AddSingleton<IFizzBuzzRule, FizzWhenDivisibleByThree>()
-            .AddSingleton<IFizzBuzzRule, BuzzWhenDivisibleByFive>();
+            .AddSingleton<ICountableRule, FizzWhenDivisibleByThree>()
+            .AddSingleton<ICountableRule, BuzzWhenDivisibleByFive>();
     }
 }

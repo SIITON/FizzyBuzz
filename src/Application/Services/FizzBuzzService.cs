@@ -4,9 +4,9 @@ namespace Application.Services;
 
 public class FizzBuzzService : IFizzBuzzService
 {
-    private readonly IList<IFizzBuzzRule> _rules;
+    private readonly IList<ICountableRule> _rules;
 
-    public FizzBuzzService(IEnumerable<IFizzBuzzRule> rules)
+    public FizzBuzzService(IEnumerable<ICountableRule> rules)
     {
         _rules = rules?.ToList() ?? throw new ArgumentNullException(nameof(rules));
         if (_rules.Count == 0) throw new ArgumentException("At least one rule must be registered.", nameof(rules));
@@ -35,10 +35,24 @@ public class FizzBuzzService : IFizzBuzzService
 
         return string.Concat(tokens);
     }
+
+    public Dictionary<string, long> TallyRulesAppliedUpTo(long n)
+    {
+        return n <= 0 
+            ? new Dictionary<string, long>(0) 
+            : _rules
+                .GroupBy(r => r.Token, StringComparer.Ordinal)
+                .ToDictionary(
+                    grp => grp.Key, 
+                    grp => grp.Sum(r => r.CountUpTo(n)),
+                    StringComparer.Ordinal);
+    }
+
 }
 
 public interface IFizzBuzzService
 {
     IEnumerable<string> RunSequentially(int start, int end);
     string Evaluate(int number);
+    Dictionary<string, long> TallyRulesAppliedUpTo(long n);
 }
